@@ -380,6 +380,43 @@
 				}
 			});
 		}
+
+		// 6. Veggie Vendor clickable architecture layer cards
+		var archNodes = document.querySelectorAll('.arch-node[data-arch-target]');
+		var archDetails = document.querySelectorAll('.arch-detail-card');
+		var closeAllArchDetails = function() {
+			archNodes.forEach(function(node) {
+				node.classList.remove('active');
+				node.setAttribute('aria-expanded', 'false');
+			});
+			archDetails.forEach(function(panel) {
+				panel.hidden = true;
+			});
+		};
+		archNodes.forEach(function(node) {
+			node.addEventListener('click', function() {
+				var targetId = node.getAttribute('data-arch-target');
+				var targetPanel = document.getElementById(targetId);
+				var wasActive = node.classList.contains('active');
+				closeAllArchDetails();
+				if (!wasActive && targetPanel) {
+					node.classList.add('active');
+					node.setAttribute('aria-expanded', 'true');
+					targetPanel.hidden = false;
+				}
+				if (window.Waypoint && Waypoint.refreshAll) {
+					Waypoint.refreshAll();
+				}
+			});
+		});
+		document.querySelectorAll('.arch-detail-close').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				closeAllArchDetails();
+				if (window.Waypoint && Waypoint.refreshAll) {
+					Waypoint.refreshAll();
+				}
+			});
+		});
 	};
 
 	// Document on load.
