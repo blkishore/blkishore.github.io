@@ -338,6 +338,7 @@
 		var closeCertModal = function() {
 			if (!certModal) return;
 			certModal.classList.remove('open');
+			document.body.classList.remove('modal-open');
 			if (certImg) certImg.setAttribute('src', '');
 		};
 		document.querySelectorAll('.btn-cert-preview').forEach(function(btn) {
@@ -346,6 +347,7 @@
 				certImg.setAttribute('src', btn.getAttribute('data-cert-src') || '');
 				certTitle.textContent = btn.getAttribute('data-cert-title') || 'Credential Preview';
 				certModal.classList.add('open');
+				document.body.classList.add('modal-open');
 			});
 		});
 		if (certClose) certClose.addEventListener('click', closeCertModal);
@@ -354,9 +356,6 @@
 				if (e.target === certModal) closeCertModal();
 			});
 		}
-		document.addEventListener('keydown', function(e) {
-			if (e.key === 'Escape') closeCertModal();
-		});
 
 		// 5. Copy email action
 		var copyBtn = document.getElementById('copy-email-btn');
@@ -381,41 +380,76 @@
 			});
 		}
 
-		// 6. Veggie Vendor clickable architecture layer cards
-		var archNodes = document.querySelectorAll('.arch-node[data-arch-target]');
-		var archDetails = document.querySelectorAll('.arch-detail-card');
-		var closeAllArchDetails = function() {
-			archNodes.forEach(function(node) {
-				node.classList.remove('active');
-				node.setAttribute('aria-expanded', 'false');
-			});
-			archDetails.forEach(function(panel) {
-				panel.hidden = true;
-			});
+		// 6. Veggie Vendor architecture layer pop-up modal
+		var archModal = document.getElementById('arch-modal');
+		var archModalStep = document.getElementById('arch-modal-step');
+		var archModalTitle = document.getElementById('arch-modal-title');
+		var archModalCounter = document.getElementById('arch-modal-counter');
+		var archModalClose = document.getElementById('arch-modal-close');
+		var archModalPrev = document.getElementById('arch-modal-prev');
+		var archModalNext = document.getElementById('arch-modal-next');
+		var archNodes = document.querySelectorAll('.arch-node[data-arch-index]');
+		var archPanes = document.querySelectorAll('.arch-modal-pane');
+		var archMeta = {
+			1: { step: '01 · Client & Mobile', title: 'React 18 PWA + Android APK' },
+			2: { step: '02 · API & Agent Gateway', title: 'Flask 3 + FastAPI + MCP' },
+			3: { step: '03 · AI, ML & Guardrails', title: 'Hybrid RAG, Text-to-SQL & Vision' },
+			4: { step: '04 · Hybrid Cloud & CI/CD', title: 'Turso + MongoDB + PySpark' }
 		};
+		var currentArchIndex = 1;
+
+		var openArchModal = function(idx) {
+			if (!archModal) return;
+			currentArchIndex = idx;
+			archNodes.forEach(function(n) {
+				n.classList.toggle('active', Number(n.getAttribute('data-arch-index')) === idx);
+			});
+			archPanes.forEach(function(pane) {
+				pane.hidden = pane.id !== ('arch-pane-' + idx);
+			});
+			if (archMeta[idx]) {
+				if (archModalStep) archModalStep.textContent = archMeta[idx].step;
+				if (archModalTitle) archModalTitle.textContent = archMeta[idx].title;
+			}
+			if (archModalCounter) archModalCounter.textContent = idx + ' / 4';
+			archModal.classList.add('open');
+			document.body.classList.add('modal-open');
+		};
+
+		var closeArchModal = function() {
+			if (!archModal) return;
+			archModal.classList.remove('open');
+			document.body.classList.remove('modal-open');
+			archNodes.forEach(function(n) { n.classList.remove('active'); });
+		};
+
 		archNodes.forEach(function(node) {
 			node.addEventListener('click', function() {
-				var targetId = node.getAttribute('data-arch-target');
-				var targetPanel = document.getElementById(targetId);
-				var wasActive = node.classList.contains('active');
-				closeAllArchDetails();
-				if (!wasActive && targetPanel) {
-					node.classList.add('active');
-					node.setAttribute('aria-expanded', 'true');
-					targetPanel.hidden = false;
-				}
-				if (window.Waypoint && Waypoint.refreshAll) {
-					Waypoint.refreshAll();
-				}
+				var idx = Number(node.getAttribute('data-arch-index')) || 1;
+				openArchModal(idx);
 			});
 		});
-		document.querySelectorAll('.arch-detail-close').forEach(function(btn) {
-			btn.addEventListener('click', function() {
-				closeAllArchDetails();
-				if (window.Waypoint && Waypoint.refreshAll) {
-					Waypoint.refreshAll();
-				}
+		if (archModalClose) archModalClose.addEventListener('click', closeArchModal);
+		if (archModal) {
+			archModal.addEventListener('click', function(e) {
+				if (e.target === archModal) closeArchModal();
 			});
+		}
+		if (archModalPrev) {
+			archModalPrev.addEventListener('click', function() {
+				openArchModal(currentArchIndex <= 1 ? 4 : currentArchIndex - 1);
+			});
+		}
+		if (archModalNext) {
+			archModalNext.addEventListener('click', function() {
+				openArchModal(currentArchIndex >= 4 ? 1 : currentArchIndex + 1);
+			});
+		}
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') {
+				closeCertModal();
+				closeArchModal();
+			}
 		});
 	};
 

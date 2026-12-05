@@ -37,9 +37,9 @@
 	<!-- Flexslider -->
 	<link rel="stylesheet" href="css/flexslider.css">
 	<!-- Base theme style -->
-	<link rel="stylesheet" href="css/style.css?v=20261205-1">
+	<link rel="stylesheet" href="css/style.css?v=20261205-2">
 	<!-- Portfolio design system & component enhancements -->
-	<link rel="stylesheet" href="css/portfolio.css?v=20261205-1">
+	<link rel="stylesheet" href="css/portfolio.css?v=20261205-2">
 
 	<!-- Modernizr JS -->
 	<script src="js/modernizr-2.6.2.min.js"></script>
@@ -474,149 +474,30 @@
 							<p class="flagship-subtitle">A full-stack produce commerce &amp; operations platform built from scratch combining a React 18 offline-first PWA, native Capacitor Android APK, Flask REST API, FastAPI + LangGraph + MCP AI Agent Service, PySpark ETL, and a hybrid Turso libSQL + MongoDB Atlas cloud database.</p>
 
 							<div class="arch-diagram" aria-label="Veggie Vendor four-layer system architecture">
-								<button type="button" class="arch-node" data-arch-target="arch-detail-1" aria-expanded="false" aria-controls="arch-detail-1">
+								<button type="button" class="arch-node" data-arch-index="1" aria-haspopup="dialog" aria-controls="arch-modal">
 									<span class="arch-node-step">01 · Client &amp; Mobile</span>
 									<h4>React 18 PWA + Android APK</h4>
 									<p>EN / தமிழ் / हिन्दी UI, IndexedDB offline stock queue, FCM push alerts, UPI deep links &amp; QR carts.</p>
-									<span class="arch-node-hint">Click to see what &amp; how &rarr;</span>
+									<span class="arch-node-hint">Tap to view what &amp; how &rarr;</span>
 								</button>
-								<button type="button" class="arch-node" data-arch-target="arch-detail-2" aria-expanded="false" aria-controls="arch-detail-2">
+								<button type="button" class="arch-node" data-arch-index="2" aria-haspopup="dialog" aria-controls="arch-modal">
 									<span class="arch-node-step">02 · API &amp; Agent Gateway</span>
 									<h4>Flask 3 + FastAPI + MCP</h4>
 									<p>Swagger REST API (/api/docs/), SSE LangGraph StateGraph copilot with HITL confirm &amp; /mcp server.</p>
-									<span class="arch-node-hint">Click to see what &amp; how &rarr;</span>
+									<span class="arch-node-hint">Tap to view what &amp; how &rarr;</span>
 								</button>
-								<button type="button" class="arch-node" data-arch-target="arch-detail-3" aria-expanded="false" aria-controls="arch-detail-3">
+								<button type="button" class="arch-node" data-arch-index="3" aria-haspopup="dialog" aria-controls="arch-modal">
 									<span class="arch-node-step">03 · AI, ML &amp; Guardrails</span>
 									<h4>Hybrid RAG, Text-to-SQL &amp; Vision</h4>
 									<p>Dense+RRF RAG, 3-tier guarded SQL, Ridge ML forecast, z-score anomalies, Gemini Vision &amp; Groq Whisper.</p>
-									<span class="arch-node-hint">Click to see what &amp; how &rarr;</span>
+									<span class="arch-node-hint">Tap to view what &amp; how &rarr;</span>
 								</button>
-								<button type="button" class="arch-node" data-arch-target="arch-detail-4" aria-expanded="false" aria-controls="arch-detail-4">
+								<button type="button" class="arch-node" data-arch-index="4" aria-haspopup="dialog" aria-controls="arch-modal">
 									<span class="arch-node-step">04 · Hybrid Cloud &amp; CI/CD</span>
 									<h4>Turso + MongoDB + PySpark</h4>
 									<p>MongoDB Atlas identities, Turso transactions, Cloudflare R2 media, PySpark ETL &amp; GitHub Actions CD.</p>
-									<span class="arch-node-hint">Click to see what &amp; how &rarr;</span>
+									<span class="arch-node-hint">Tap to view what &amp; how &rarr;</span>
 								</button>
-							</div>
-
-							<div class="arch-detail-drawer" role="region" aria-live="polite" aria-label="Architecture layer details">
-								<div id="arch-detail-1" class="arch-detail-card" hidden>
-									<div class="arch-detail-head">
-										<h4>01 · Client &amp; Mobile — What I Used &amp; How</h4>
-										<button type="button" class="arch-detail-close" aria-label="Close layer details">Close &times;</button>
-									</div>
-									<div class="arch-detail-cols">
-										<div class="arch-detail-col">
-											<h5>What I Used</h5>
-											<div class="arch-detail-pills">
-												<span class="arch-detail-pill">React 18 &amp; Vite 5</span>
-												<span class="arch-detail-pill">React Router v6</span>
-												<span class="arch-detail-pill">vite-plugin-pwa (Workbox)</span>
-												<span class="arch-detail-pill">IndexedDB</span>
-												<span class="arch-detail-pill">Capacitor Android</span>
-												<span class="arch-detail-pill">Firebase FCM</span>
-												<span class="arch-detail-pill">UPI &amp; WhatsApp Deep Links</span>
-											</div>
-										</div>
-										<div class="arch-detail-col">
-											<h5>How I Used It</h5>
-											<ul>
-												<li><strong>Offline-First PWA &amp; IndexedDB:</strong> Built a Workbox-cached React PWA with an <code>IndexedDB</code> sync queue so vendors record daily purchases and sales offline and auto-sync when connectivity returns.</li>
-												<li><strong>Native Android APK &amp; Push Alerts:</strong> Packaged the app via Capacitor (<code>com.veggievendor.app</code>) with <code>@capacitor/push-notifications</code> + FCM HTTP v1 and an in-app Inbox for bidirectional order, pre-order, and payment alerts.</li>
-												<li><strong>Multilingual &amp; Zero-Fee Commerce:</strong> Implemented <code>EN / தமிழ் / हिन्दी</code> UI switching, client-side <code>upi://pay</code> links, <code>wa.me</code> order summaries, live tracking links, and scannable vendor QR cart links.</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div id="arch-detail-2" class="arch-detail-card" hidden>
-									<div class="arch-detail-head">
-										<h4>02 · API &amp; Agent Gateway — What I Used &amp; How</h4>
-										<button type="button" class="arch-detail-close" aria-label="Close layer details">Close &times;</button>
-									</div>
-									<div class="arch-detail-cols">
-										<div class="arch-detail-col">
-											<h5>What I Used</h5>
-											<div class="arch-detail-pills">
-												<span class="arch-detail-pill">Flask 3 &amp; Flasgger</span>
-												<span class="arch-detail-pill">PyJWT</span>
-												<span class="arch-detail-pill">FastAPI &amp; Uvicorn</span>
-												<span class="arch-detail-pill">Pydantic v2</span>
-												<span class="arch-detail-pill">LangGraph (StateGraph)</span>
-												<span class="arch-detail-pill">MCP Streamable HTTP</span>
-												<span class="arch-detail-pill">SSE Streaming</span>
-											</div>
-										</div>
-										<div class="arch-detail-col">
-											<h5>How I Used It</h5>
-											<ul>
-												<li><strong>Flask 3 Core REST API:</strong> Built JWT-authenticated vendor/customer APIs with Swagger UI (<code>/api/docs/</code>), stock/order lifecycle management, ISO/IEC 18004 QR SVG generation (<code>qr_svg.py</code>), and WhatsApp Cloud webhooks.</li>
-												<li><strong>FastAPI + LangGraph Copilot:</strong> Hosted an async FastAPI agent service streaming LangGraph <code>StateGraph</code> Market Copilot steps over SSE with human-in-the-loop (<code>interrupt()</code>/resume) pre-order confirmation.</li>
-												<li><strong>MCP Server (/mcp):</strong> Exposed vendor analytics, demand forecasting, and catalog tools over Model Context Protocol Streamable HTTP so external AI clients can inspect and query store workflows cleanly.</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div id="arch-detail-3" class="arch-detail-card" hidden>
-									<div class="arch-detail-head">
-										<h4>03 · AI, ML &amp; Guardrails — What I Used &amp; How</h4>
-										<button type="button" class="arch-detail-close" aria-label="Close layer details">Close &times;</button>
-									</div>
-									<div class="arch-detail-cols">
-										<div class="arch-detail-col">
-											<h5>What I Used</h5>
-											<div class="arch-detail-pills">
-												<span class="arch-detail-pill">Hybrid RAG + RRF</span>
-												<span class="arch-detail-pill">3-Tier Text-to-SQL</span>
-												<span class="arch-detail-pill">PII Guardrails</span>
-												<span class="arch-detail-pill">Ridge ML Forecaster</span>
-												<span class="arch-detail-pill">Z-Score Anomaly Detector</span>
-												<span class="arch-detail-pill">Gemini 2.5 Flash Vision</span>
-												<span class="arch-detail-pill">Groq Whisper</span>
-												<span class="arch-detail-pill">Golden Eval Harness</span>
-											</div>
-										</div>
-										<div class="arch-detail-col">
-											<h5>How I Used It</h5>
-											<ul>
-												<li><strong>Hybrid RAG &amp; Guarded Text-to-SQL:</strong> Fused dense embeddings and keyword search with Reciprocal Rank Fusion, paired with a 3-tier Text-to-SQL engine (alias &rarr; semantic registry &rarr; read-only LLM SQL) and PII masking.</li>
-												<li><strong>Demand ML, Anomalies &amp; Evals:</strong> Built a fuzzy matcher for Tamil/Hindi/Tanglish lists feeding a de-duplicated Ridge ML forecaster (after 21+ days) + z-score spoilage detector, validated via a golden eval suite (NLP F1, Hit@3/MRR, SQL safety).</li>
-												<li><strong>Vision &amp; Noisy-Market Voice:</strong> Integrated Gemini 2.5 Flash Vision to scan produce photos and handwritten mandi bills, and Groq <code>whisper-large-v3-turbo</code> to transcribe noisy multilingual market voice notes.</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div id="arch-detail-4" class="arch-detail-card" hidden>
-									<div class="arch-detail-head">
-										<h4>04 · Hybrid Cloud &amp; CI/CD — What I Used &amp; How</h4>
-										<button type="button" class="arch-detail-close" aria-label="Close layer details">Close &times;</button>
-									</div>
-									<div class="arch-detail-cols">
-										<div class="arch-detail-col">
-											<h5>What I Used</h5>
-											<div class="arch-detail-pills">
-												<span class="arch-detail-pill">Turso (libSQL)</span>
-												<span class="arch-detail-pill">MongoDB Atlas</span>
-												<span class="arch-detail-pill">PostgreSQL + pgvector</span>
-												<span class="arch-detail-pill">Cloudflare R2</span>
-												<span class="arch-detail-pill">PySpark ETL</span>
-												<span class="arch-detail-pill">Docker &amp; Alembic</span>
-												<span class="arch-detail-pill">GitHub Actions CI/CD</span>
-											</div>
-										</div>
-										<div class="arch-detail-col">
-											<h5>How I Used It</h5>
-											<ul>
-												<li><strong>Hybrid Cloud Databases:</strong> Stored user/vendor/buyer identities in MongoDB Atlas and transactional ledger/stock/orders in Turso via a custom pure-Python DB-API 2.0 HTTP driver (<code>turso_dbapi.py</code>), with Docker + <code>pgvector</code> support.</li>
-												<li><strong>Object Storage &amp; Batch ETL:</strong> Stored stall and product photos in Cloudflare R2 (proxied cleanly with local fallback) and built a PySpark windowed rolling sales/wastage ETL pipeline with pure-Python fallback.</li>
-												<li><strong>Automated CI/CD &amp; Releases:</strong> Configured GitHub Actions workflows to run 26 backend <code>pytest</code> + 4 frontend tests, apply migrations, deploy backend/web, and publish signed Android APKs to GitHub Releases.</li>
-											</ul>
-										</div>
-									</div>
-								</div>
 							</div>
 						</div>
 
@@ -943,6 +824,128 @@
 	</div><!-- end:container-wrap -->
 	</div><!-- end:colorlib-page -->
 
+	<!-- Architecture Layer Pop-Up Modal -->
+	<div id="arch-modal" class="arch-modal" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+		<div class="arch-modal-dialog">
+			<div class="arch-modal-header">
+				<div>
+					<span id="arch-modal-step" class="arch-modal-step">01 · Client &amp; Mobile</span>
+					<h4 id="arch-modal-title">React 18 PWA + Android APK</h4>
+				</div>
+				<button type="button" id="arch-modal-close" class="arch-modal-close" aria-label="Close architecture details">&times;</button>
+			</div>
+
+			<div class="arch-modal-body">
+				<div id="arch-pane-1" class="arch-modal-pane" hidden>
+					<div class="arch-detail-cols">
+						<div class="arch-detail-col">
+							<h5>What I Used</h5>
+							<div class="arch-detail-pills">
+								<span class="arch-detail-pill">React 18 &amp; Vite 5</span>
+								<span class="arch-detail-pill">React Router v6</span>
+								<span class="arch-detail-pill">vite-plugin-pwa (Workbox)</span>
+								<span class="arch-detail-pill">IndexedDB</span>
+								<span class="arch-detail-pill">Capacitor Android</span>
+								<span class="arch-detail-pill">Firebase FCM</span>
+								<span class="arch-detail-pill">UPI &amp; WhatsApp Deep Links</span>
+							</div>
+						</div>
+						<div class="arch-detail-col">
+							<h5>How I Used It</h5>
+							<ul>
+								<li><strong>Offline-First PWA &amp; IndexedDB:</strong> Built a Workbox-cached React PWA with an <code>IndexedDB</code> sync queue so vendors record daily purchases and sales offline and auto-sync when connectivity returns.</li>
+								<li><strong>Native Android APK &amp; Push Alerts:</strong> Packaged the app via Capacitor (<code>com.veggievendor.app</code>) with <code>@capacitor/push-notifications</code> + FCM HTTP v1 and an in-app Inbox for bidirectional order, pre-order, and payment alerts.</li>
+								<li><strong>Multilingual &amp; Zero-Fee Commerce:</strong> Implemented <code>EN / தமிழ் / हिन्दी</code> UI switching, client-side <code>upi://pay</code> links, <code>wa.me</code> order summaries, live tracking links, and scannable vendor QR cart links.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div id="arch-pane-2" class="arch-modal-pane" hidden>
+					<div class="arch-detail-cols">
+						<div class="arch-detail-col">
+							<h5>What I Used</h5>
+							<div class="arch-detail-pills">
+								<span class="arch-detail-pill">Flask 3 &amp; Flasgger</span>
+								<span class="arch-detail-pill">PyJWT</span>
+								<span class="arch-detail-pill">FastAPI &amp; Uvicorn</span>
+								<span class="arch-detail-pill">Pydantic v2</span>
+								<span class="arch-detail-pill">LangGraph (StateGraph)</span>
+								<span class="arch-detail-pill">MCP Streamable HTTP</span>
+								<span class="arch-detail-pill">SSE Streaming</span>
+							</div>
+						</div>
+						<div class="arch-detail-col">
+							<h5>How I Used It</h5>
+							<ul>
+								<li><strong>Flask 3 Core REST API:</strong> Built JWT-authenticated vendor/customer APIs with Swagger UI (<code>/api/docs/</code>), stock/order lifecycle management, ISO/IEC 18004 QR SVG generation (<code>qr_svg.py</code>), and WhatsApp Cloud webhooks.</li>
+								<li><strong>FastAPI + LangGraph Copilot:</strong> Hosted an async FastAPI agent service streaming LangGraph <code>StateGraph</code> Market Copilot steps over SSE with human-in-the-loop (<code>interrupt()</code>/resume) pre-order confirmation.</li>
+								<li><strong>MCP Server (/mcp):</strong> Exposed vendor analytics, demand forecasting, and catalog tools over Model Context Protocol Streamable HTTP so external AI clients can inspect and query store workflows cleanly.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div id="arch-pane-3" class="arch-modal-pane" hidden>
+					<div class="arch-detail-cols">
+						<div class="arch-detail-col">
+							<h5>What I Used</h5>
+							<div class="arch-detail-pills">
+								<span class="arch-detail-pill">Hybrid RAG + RRF</span>
+								<span class="arch-detail-pill">3-Tier Text-to-SQL</span>
+								<span class="arch-detail-pill">PII Guardrails</span>
+								<span class="arch-detail-pill">Ridge ML Forecaster</span>
+								<span class="arch-detail-pill">Z-Score Anomaly Detector</span>
+								<span class="arch-detail-pill">Gemini 2.5 Flash Vision</span>
+								<span class="arch-detail-pill">Groq Whisper</span>
+								<span class="arch-detail-pill">Golden Eval Harness</span>
+							</div>
+						</div>
+						<div class="arch-detail-col">
+							<h5>How I Used It</h5>
+							<ul>
+								<li><strong>Hybrid RAG &amp; Guarded Text-to-SQL:</strong> Fused dense embeddings and keyword search with Reciprocal Rank Fusion, paired with a 3-tier Text-to-SQL engine (alias &rarr; semantic registry &rarr; read-only LLM SQL) and PII masking.</li>
+								<li><strong>Demand ML, Anomalies &amp; Evals:</strong> Built a fuzzy matcher for Tamil/Hindi/Tanglish lists feeding a de-duplicated Ridge ML forecaster (after 21+ days) + z-score spoilage detector, validated via a golden eval suite (NLP F1, Hit@3/MRR, SQL safety).</li>
+								<li><strong>Vision &amp; Noisy-Market Voice:</strong> Integrated Gemini 2.5 Flash Vision to scan produce photos and handwritten mandi bills, and Groq <code>whisper-large-v3-turbo</code> to transcribe noisy multilingual market voice notes.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div id="arch-pane-4" class="arch-modal-pane" hidden>
+					<div class="arch-detail-cols">
+						<div class="arch-detail-col">
+							<h5>What I Used</h5>
+							<div class="arch-detail-pills">
+								<span class="arch-detail-pill">Turso (libSQL)</span>
+								<span class="arch-detail-pill">MongoDB Atlas</span>
+								<span class="arch-detail-pill">PostgreSQL + pgvector</span>
+								<span class="arch-detail-pill">Cloudflare R2</span>
+								<span class="arch-detail-pill">PySpark ETL</span>
+								<span class="arch-detail-pill">Docker &amp; Alembic</span>
+								<span class="arch-detail-pill">GitHub Actions CI/CD</span>
+							</div>
+						</div>
+						<div class="arch-detail-col">
+							<h5>How I Used It</h5>
+							<ul>
+								<li><strong>Hybrid Cloud Databases:</strong> Stored user/vendor/buyer identities in MongoDB Atlas and transactional ledger/stock/orders in Turso via a custom pure-Python DB-API 2.0 HTTP driver (<code>turso_dbapi.py</code>), with Docker + <code>pgvector</code> support.</li>
+								<li><strong>Object Storage &amp; Batch ETL:</strong> Stored stall and product photos in Cloudflare R2 (proxied cleanly with local fallback) and built a PySpark windowed rolling sales/wastage ETL pipeline with pure-Python fallback.</li>
+								<li><strong>Automated CI/CD &amp; Releases:</strong> Configured GitHub Actions workflows to run 26 backend <code>pytest</code> + 4 frontend tests, apply migrations, deploy backend/web, and publish signed Android APKs to GitHub Releases.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="arch-modal-footer">
+				<button type="button" id="arch-modal-prev" class="arch-nav-btn">&larr; Prev Layer</button>
+				<span id="arch-modal-counter" class="arch-modal-counter">1 / 4</span>
+				<button type="button" id="arch-modal-next" class="arch-nav-btn">Next Layer &rarr;</button>
+			</div>
+		</div>
+	</div>
+
 	<!-- Certificate Lightbox Modal -->
 	<div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
 		<div class="cert-modal-dialog">
@@ -968,6 +971,6 @@
 	<script src="js/jquery.flexslider-min.js"></script>
 
 	<!-- MAIN JS -->
-	<script src="js/main.js?v=20261205-1"></script>
+	<script src="js/main.js?v=20261205-2"></script>
 	</body>
 </html>
