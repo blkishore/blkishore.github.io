@@ -257,6 +257,131 @@
 
 	};
 
+	var initPortfolioUI = function() {
+		// 1. Light / Dark theme toggle
+		var root = document.documentElement;
+		var themeBtn = document.getElementById('theme-toggle');
+		var savedTheme = null;
+		try {
+			savedTheme = localStorage.getItem('portfolio-theme');
+		} catch (e) {}
+		if (savedTheme === 'dark') {
+			root.setAttribute('data-theme', 'dark');
+			if (themeBtn) themeBtn.innerHTML = '&#9728;';
+		}
+		if (themeBtn) {
+			themeBtn.addEventListener('click', function() {
+				var isDark = root.getAttribute('data-theme') === 'dark';
+				var nextTheme = isDark ? 'light' : 'dark';
+				if (nextTheme === 'dark') {
+					root.setAttribute('data-theme', 'dark');
+					themeBtn.innerHTML = '&#9728;';
+				} else {
+					root.removeAttribute('data-theme');
+					themeBtn.innerHTML = '&#9790;';
+				}
+				try {
+					localStorage.setItem('portfolio-theme', nextTheme);
+				} catch (e) {}
+			});
+		}
+
+		// 2. Project category filtering
+		var filterBtns = document.querySelectorAll('.filter-btn');
+		var projectItems = document.querySelectorAll('[data-category]');
+		filterBtns.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var filter = btn.getAttribute('data-filter');
+				filterBtns.forEach(function(b) { b.classList.remove('active'); });
+				btn.classList.add('active');
+				projectItems.forEach(function(item) {
+					var cats = (item.getAttribute('data-category') || '').split(/\s+/);
+					if (filter === 'all' || cats.indexOf(filter) !== -1) {
+						item.classList.remove('is-hidden');
+						item.style.display = '';
+					} else {
+						item.classList.add('is-hidden');
+						item.style.display = 'none';
+					}
+				});
+				if (window.Waypoint && Waypoint.refreshAll) {
+					Waypoint.refreshAll();
+				}
+			});
+		});
+
+		// 3. Veggie Vendor architecture tabs
+		var tabBtns = document.querySelectorAll('.arch-tab-btn');
+		var tabPanels = document.querySelectorAll('.arch-tab-panel');
+		tabBtns.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var targetId = btn.getAttribute('data-tab');
+				tabBtns.forEach(function(b) {
+					b.classList.remove('active');
+					b.setAttribute('aria-selected', 'false');
+				});
+				tabPanels.forEach(function(panel) {
+					panel.classList.remove('active');
+				});
+				btn.classList.add('active');
+				btn.setAttribute('aria-selected', 'true');
+				var targetPanel = document.getElementById(targetId);
+				if (targetPanel) targetPanel.classList.add('active');
+			});
+		});
+
+		// 4. Certificate preview modal
+		var certModal = document.getElementById('cert-modal');
+		var certImg = document.getElementById('cert-modal-img');
+		var certTitle = document.getElementById('cert-modal-title');
+		var certClose = document.getElementById('cert-modal-close');
+		var closeCertModal = function() {
+			if (!certModal) return;
+			certModal.classList.remove('open');
+			if (certImg) certImg.setAttribute('src', '');
+		};
+		document.querySelectorAll('.btn-cert-preview').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				if (!certModal || !certImg || !certTitle) return;
+				certImg.setAttribute('src', btn.getAttribute('data-cert-src') || '');
+				certTitle.textContent = btn.getAttribute('data-cert-title') || 'Credential Preview';
+				certModal.classList.add('open');
+			});
+		});
+		if (certClose) certClose.addEventListener('click', closeCertModal);
+		if (certModal) {
+			certModal.addEventListener('click', function(e) {
+				if (e.target === certModal) closeCertModal();
+			});
+		}
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') closeCertModal();
+		});
+
+		// 5. Copy email action
+		var copyBtn = document.getElementById('copy-email-btn');
+		if (copyBtn) {
+			copyBtn.addEventListener('click', function() {
+				var email = copyBtn.getAttribute('data-email') || '';
+				var finishCopy = function() {
+					copyBtn.textContent = 'Copied!';
+					setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1800);
+				};
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(email).then(finishCopy).catch(finishCopy);
+				} else {
+					var ta = document.createElement('textarea');
+					ta.value = email;
+					document.body.appendChild(ta);
+					ta.select();
+					try { document.execCommand('copy'); } catch (e) {}
+					document.body.removeChild(ta);
+					finishCopy();
+				}
+			});
+		}
+	};
+
 	// Document on load.
 	$(function(){
 		fullHeight();
@@ -272,6 +397,7 @@
 		mobileMenuOutsideClick();
 		sliderMain();
 		stickyFunction();
+		initPortfolioUI();
 	});
 
 
