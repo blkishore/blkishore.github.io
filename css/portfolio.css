@@ -229,11 +229,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-proof {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   margin: 24px 0 28px;
-  max-width: 560px;
-}
+  max-width: 700px; }
 
 .hero-proof > div {
   padding: 14px 16px;
@@ -1253,7 +1252,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Responsive ---------- */
 @media screen and (max-width: 992px) {
-  .arch-diagram {
+  .arch-diagram,
+  .hero-proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1267,7 +1267,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 30px;
   }
   .hero-proof {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .hero-cta-group .btn {
